@@ -295,6 +295,12 @@ while True:
         ranked_records = sort_by_grade(matches)
         display_records(ranked_records)
 
+        averages = calculate_averages(matches)
+        if averages is None:
+            print("No results available to calculate averages.")
+        else:
+            print(f"Average grade: {averages['average_grade']:.2f}%")
+            print(f"Average attendance: {averages['average_attendance']:.2f}%")
     elif choice == "10":
         break
     else:
