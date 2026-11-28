@@ -148,6 +148,14 @@ def delete_student(records, student_id):
         records.remove(record)
 
     return len(matches)
+
+def filter_by_subject(records, subject):
+    requested_subject = subject.strip().casefold()
+
+    return [
+        record for record in records
+        if record["subject"].casefold() == requested_subject
+    ]
     
 Students = []
 
