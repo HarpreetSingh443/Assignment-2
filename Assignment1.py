@@ -160,6 +160,23 @@ def filter_by_subject(records, subject):
 def sort_by_grade(records):
     return sorted(records, key=lambda record: record["grade"], reverse=True)
 
+def sort_by_grade(records):
+    return sorted(records, key=lambda record: record["grade"], reverse=True)
+
+
+def calculate_averages(records):
+    if not records:
+        return None
+
+    count = len(records)
+    total_grade = sum(record["grade"] for record in records)
+    total_attendance = sum(record["attendance"] for record in records)
+
+    return {
+        "average_grade": total_grade / count,
+        "average_attendance": total_attendance / count,
+    }
+    
 Students = []
 
 while True:
