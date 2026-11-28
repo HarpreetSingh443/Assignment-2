@@ -133,6 +133,14 @@ def rename_subject(records, student_id, old_subject, new_subject):
     record["subject"] = new_subject
     return True
 
+def delete_subject_record(records, student_id, subject):
+    record = find_subject_record(records, student_id, subject)
+    if record is None:
+        return False
+
+    records.remove(record)
+    return True
+    
 Students = []
 
 while True:
