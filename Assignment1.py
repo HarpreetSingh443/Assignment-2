@@ -159,7 +159,10 @@ while True:
     print("5. Update mark and attendance")
     print("6. Rename subject")
     print("7. Delete subject record")
-    print("8. Exit")
+    print("8. Delete student and all their subjects")
+    print("9. Exit")
+
+    
     choice = input("Choose an option: ").strip()
 
     if choice == "1":
