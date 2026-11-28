@@ -314,6 +314,12 @@ while True:
             print(f"Average grade: {averages['average_grade']:.2f}%")
             print(f"Average attendance: {averages['average_attendance']:.2f}%")
     elif choice == "10":
+        if save_records(Students, "students.json"):
+            print("Records saved.")
+        else:
+            print("Could not save records.")
+
+    elif choice == "11":
         break
     else:
-        print("Invalid choice. Please enter a number from 1 to 10.")
+        print("Invalid choice. Please enter a number from 1 to 11.")
