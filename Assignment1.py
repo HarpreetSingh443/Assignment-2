@@ -6,6 +6,8 @@ def read_non_blank(question):
             return answer
         print("Please enter a value.")
 
+import json
+
 def read_percentage(question):
     while True:
         try:
