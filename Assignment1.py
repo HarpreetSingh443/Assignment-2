@@ -178,6 +178,15 @@ def calculate_averages(records):
         "average_grade": total_grade / count,
         "average_attendance": total_attendance / count,
     }
+
+def save_records(records, filename):
+    try:
+        with open(filename, "w", encoding="utf-8") as file:
+            json.dump(records, file, indent=4, ensure_ascii=False)
+    except OSError:
+        return False
+
+    return True
     
 Students = []
 
