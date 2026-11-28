@@ -242,6 +242,25 @@ while True:
                 print("Deletion cancelled.")
 
     elif choice == "8":
+        student_id = read_non_blank("Enter the student ID to delete: ")
+        matches = find_records(Students, student_id)
+
+        if not matches:
+            print("Student not found.")
+        else:
+            display_records(matches)
+            confirmation = input(
+                f"All {len(matches)} subject records for {student_id} will be deleted. "
+                "Type yes to confirm: "
+            ).strip().casefold()
+
+            if confirmation == "yes":
+                deleted = delete_student(Students, student_id)
+                print(f"Records deleted: {deleted}")
+            else:
+                print("Deletion cancelled.")
+
+    elif choice == "9":
         break
     else:
-        print("Invalid choice. Please enter a number from 1 to 8.")
+        print("Invalid choice. Please enter a number from 1 to 9.")
