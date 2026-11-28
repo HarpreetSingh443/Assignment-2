@@ -211,7 +211,26 @@ while True:
             else:
                 print(f"{student_id} already has another record for {new_subject}.")
 
-    elif choice == "7":
+     elif choice == "7":
+        student_id = read_non_blank("Enter the student ID: ")
+        subject = read_non_blank("Which subject record do you want to delete? ")
+        record = find_subject_record(Students, student_id, subject)
+
+        if record is None:
+            print("Student–subject record not found.")
+        else:
+            display_records([record])
+            confirmation = input("Type yes to delete this record: ").strip().casefold()
+
+            if confirmation == "yes":
+                if delete_subject_record(Students, student_id, subject):
+                    print("Subject record deleted.")
+                else:
+                    print("Could not delete the subject record.")
+            else:
+                print("Deletion cancelled.")
+
+    elif choice == "8":
         break
     else:
-        print("Invalid choice. Please enter a number from 1 to 7.")
+        print("Invalid choice. Please enter a number from 1 to 8.")
