@@ -156,7 +156,10 @@ def filter_by_subject(records, subject):
         record for record in records
         if record["subject"].casefold() == requested_subject
     ]
-    
+
+def sort_by_grade(records):
+    return sorted(records, key=lambda record: record["grade"], reverse=True)
+
 Students = []
 
 while True:
