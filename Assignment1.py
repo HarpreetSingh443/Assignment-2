@@ -140,6 +140,14 @@ def delete_subject_record(records, student_id, subject):
 
     records.remove(record)
     return True
+
+def delete_student(records, student_id):
+    matches = find_records(records, student_id)
+
+    for record in matches:
+        records.remove(record)
+
+    return len(matches)
     
 Students = []
 
