@@ -272,7 +272,13 @@ while True:
             else:
                 print("Deletion cancelled.")
 
-    elif choice == "9":
+     elif choice == "9":
+        subject = read_non_blank("Which subject do you want to view? ")
+        matches = filter_by_subject(Students, subject)
+        ranked_records = sort_by_grade(matches)
+        display_records(ranked_records)
+
+    elif choice == "10":
         break
     else:
-        print("Invalid choice. Please enter a number from 1 to 9.")
+        print("Invalid choice. Please enter a number from 1 to 10.")
