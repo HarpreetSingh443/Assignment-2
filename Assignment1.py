@@ -200,7 +200,8 @@ while True:
     print("7. Delete subject record")
     print("8. Delete student and all their subjects")
     print("9. View subject records by grade")
-    print("10. Exit")
+    print("10. Save records")
+    print("11. Exit")
 
     
     choice = input("Choose an option: ").strip()
