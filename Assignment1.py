@@ -237,7 +237,17 @@ def load_records(filename):
         return None
 
     return loaded_records
-    
+
+def get_support_status(grade, attendance):
+    if grade < 40 and attendance < 80:
+        return "Academic and attendance support needed"
+    elif grade < 40:
+        return "Academic support needed"
+    elif attendance < 80:
+        return "Attendance support needed"
+    else:
+        return "No support flag"
+        
 Students = []
 
 while True:
