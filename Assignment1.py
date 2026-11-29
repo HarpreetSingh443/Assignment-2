@@ -185,6 +185,22 @@ def plot_subject_results(records, subject):
         return
 
     labels, grades, attendance = prepare_graph_data(matches)
+    fig, axes = plt.subplots(2, 1, figsize=(10, 8))
+
+    axes[0].bar(labels, grades)
+    axes[0].set_title(f"{subject.strip()} Marks")
+    axes[0].set_ylabel("Mark (%)")
+
+    axes[1].bar(labels, attendance)
+    axes[1].set_title(f"{subject.strip()} Attendance")
+    axes[1].set_ylabel("Attendance (%)")
+
+    for ax in axes:
+        ax.set_ylim(0, 100)
+        ax.tick_params(axis="x", labelrotation=45)
+
+    fig.tight_layout()
+    plt.show()
     
 def calculate_averages(records):
     if not records:
