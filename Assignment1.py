@@ -7,7 +7,7 @@ def read_non_blank(question):
         print("Please enter a value.")
 
 import json
-
+import matplotlib.pyplot as plt
 def read_percentage(question):
     while True:
         try:
