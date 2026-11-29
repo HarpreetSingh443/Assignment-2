@@ -370,7 +370,24 @@ while True:
         else:
             print("Could not save records.")
 
-    elif choice == "11":
+        elif choice == "11":
+        loaded_records = load_records("students.json")
+
+        if loaded_records is None:
+            print("Could not load records.")
+        else:
+            confirmation = input(
+                f"Replace the current records with {len(loaded_records)} saved records? "
+                "Type yes to confirm: "
+            ).strip().casefold()
+
+            if confirmation == "yes":
+                Students = loaded_records
+                print(f"Records loaded: {len(Students)}")
+            else:
+                print("Loading cancelled.")
+
+    elif choice == "12":
         break
     else:
-        print("Invalid choice. Please enter a number from 1 to 11.")
+        print("Invalid choice. Please enter a number from 1 to 12.")
