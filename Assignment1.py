@@ -176,6 +176,15 @@ def prepare_graph_data(records):
     attendance = [record["attendance"] for record in ranked_records]
 
     return labels, grades, attendance
+
+def plot_subject_results(records, subject):
+    matches = filter_by_subject(records, subject)
+
+    if not matches:
+        print("No records found for this subject")
+        return
+
+    labels, grades, attendance = prepare_graph_data(matches)
     
 def calculate_averages(records):
     if not records:
