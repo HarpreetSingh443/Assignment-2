@@ -434,7 +434,11 @@ while True:
             else:
                 print("Loading cancelled.")
 
-    elif choice == "12":
+     elif choice == "12":
+        subject = read_non_blank("Which subject do you want to plot? ")
+        plot_subject_results(Students, subject)
+
+    elif choice == "13":
         break
     else:
-        print("Invalid choice. Please enter a number from 1 to 12.")
+        print("Invalid choice. Please enter a number from 1 to 13.")
