@@ -187,6 +187,18 @@ def save_records(records, filename):
         return False
 
     return True
+
+def load_records(filename):
+    try:
+        with open(filename, "r", encoding="utf-8") as file:
+            loaded_records = json.load(file)
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+        return None
+
+    if not isinstance(loaded_records, list):
+        return None
+
+    return loaded_records
     
 Students = []
 
