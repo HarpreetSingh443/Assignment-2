@@ -284,161 +284,164 @@ def get_support_status(grade, attendance):
     else:
         return "No support flag"
         
-Students = []
+def main():
+    Students = []
 
-while True:
-    print("\n1. Add record")
-    print("2. View all records")
-    print("3. Search by student ID")
-    print("4. Rename student")
-    print("5. Update mark and attendance")
-    print("6. Rename subject")
-    print("7. Delete subject record")
-    print("8. Delete student and all their subjects")
-    print("9. View subject records by grade")
-    print("10. Save records")
-    print("11. Load records")
-    print("12. Plot subject results")
-    print("13. Exit")
+    while True:
+        print("\n1. Add record")
+        print("2. View all records")
+        print("3. Search by student ID")
+        print("4. Rename student")
+        print("5. Update mark and attendance")
+        print("6. Rename subject")
+        print("7. Delete subject record")
+        print("8. Delete student and all their subjects")
+        print("9. View subject records by grade")
+        print("10. Save records")
+        print("11. Load records")
+        print("12. Plot subject results")
+        print("13. Exit")
 
-    
-    choice = input("Choose an option: ").strip()
+        choice = input("Choose an option: ").strip()
 
-    if choice == "1":
-        add_record(Students)
-    elif choice == "2":
-        display_records(Students)
-    elif choice == "3":
-        student_id = read_non_blank("Enter the student ID to search for: ")
-        matches = find_records(Students, student_id)
+        if choice == "1":
+            add_record(Students)
+        elif choice == "2":
+            display_records(Students)
+        elif choice == "3":
+            student_id = read_non_blank("Enter the student ID to search for: ")
+            matches = find_records(Students, student_id)
 
-        if matches:
-            display_records(matches)
-        else:
-            print("No records found for that student ID.")
-    elif choice == "4":
-        student_id = read_non_blank("Enter the student ID to rename: ")
-        matches = find_records(Students, student_id)
-
-        if not matches:
-            print("Student not found.")
-        else:
-            display_records(matches)
-            new_name = read_non_blank("Enter the new name: ")
-            updated = rename_student(Students, student_id, new_name)
-            print(f"Records updated: {updated}")
-
-    elif choice == "5":
-        student_id = read_non_blank("Enter the student ID: ")
-        subject = read_non_blank("Which subject do you want to update? ")
-        record = find_subject_record(Students, student_id, subject)
-
-        if record is None:
-            print("Student subject record not found.")
-        else:
-            print(f"Current mark: {record['grade']}%")
-            print(f"Current attendance: {record['attendance']}%")
-
-            new_grade = read_percentage("Enter the new mark (0-100): ")
-            new_attendance = read_percentage("Enter the new attendance (0-100): ")
-
-            updated = update_results(Students, student_id, subject, new_grade, new_attendance)
-            if updated:
-                print("Mark and attendance updated.")
+            if matches:
+                display_records(matches)
             else:
-                print("Could not update the record.")
-    elif choice == "6":
-        student_id = read_non_blank("Enter the student ID: ")
-        old_subject = read_non_blank("Which subject do you want to rename? ")
-        record = find_subject_record(Students, student_id, old_subject)
+                print("No records found for that student ID.")
+        elif choice == "4":
+            student_id = read_non_blank("Enter the student ID to rename: ")
+            matches = find_records(Students, student_id)
 
-        if record is None:
-            print("Student–subject record not found.")
-        else:
-            new_subject = read_non_blank("Enter the new subject name: ")
-            if rename_subject(Students, student_id, old_subject, new_subject):
-                print(f"Subject updated to {new_subject}.")
+            if not matches:
+                print("Student not found.")
             else:
-                print(f"{student_id} already has another record for {new_subject}.")
+                display_records(matches)
+                new_name = read_non_blank("Enter the new name: ")
+                updated = rename_student(Students, student_id, new_name)
+                print(f"Records updated: {updated}")
 
-     elif choice == "7":
-        student_id = read_non_blank("Enter the student ID: ")
-        subject = read_non_blank("Which subject record do you want to delete? ")
-        record = find_subject_record(Students, student_id, subject)
+        elif choice == "5":
+            student_id = read_non_blank("Enter the student ID: ")
+            subject = read_non_blank("Which subject do you want to update? ")
+            record = find_subject_record(Students, student_id, subject)
 
-        if record is None:
-            print("Student–subject record not found.")
-        else:
-            display_records([record])
-            confirmation = input("Type yes to delete this record: ").strip().casefold()
+            if record is None:
+                print("Student subject record not found.")
+            else:
+                print(f"Current mark: {record['grade']}%")
+                print(f"Current attendance: {record['attendance']}%")
 
-            if confirmation == "yes":
-                if delete_subject_record(Students, student_id, subject):
-                    print("Subject record deleted.")
+                new_grade = read_percentage("Enter the new mark (0-100): ")
+                new_attendance = read_percentage("Enter the new attendance (0-100): ")
+
+                updated = update_results(Students, student_id, subject, new_grade, new_attendance)
+                if updated:
+                    print("Mark and attendance updated.")
                 else:
-                    print("Could not delete the subject record.")
+                    print("Could not update the record.")
+        elif choice == "6":
+            student_id = read_non_blank("Enter the student ID: ")
+            old_subject = read_non_blank("Which subject do you want to rename? ")
+            record = find_subject_record(Students, student_id, old_subject)
+
+            if record is None:
+                print("Student subject record not found.")
             else:
-                print("Deletion cancelled.")
+                new_subject = read_non_blank("Enter the new subject name: ")
+                if rename_subject(Students, student_id, old_subject, new_subject):
+                    print(f"Subject updated to {new_subject}.")
+                else:
+                    print(f"{student_id} already has another record for {new_subject}.")
 
-    elif choice == "8":
-        student_id = read_non_blank("Enter the student ID to delete: ")
-        matches = find_records(Students, student_id)
+        elif choice == "7":
+            student_id = read_non_blank("Enter the student ID: ")
+            subject = read_non_blank("Which subject record do you want to delete? ")
+            record = find_subject_record(Students, student_id, subject)
 
-        if not matches:
-            print("Student not found.")
-        else:
-            display_records(matches)
-            confirmation = input(
-                f"All {len(matches)} subject records for {student_id} will be deleted. "
-                "Type yes to confirm: "
-            ).strip().casefold()
-
-            if confirmation == "yes":
-                deleted = delete_student(Students, student_id)
-                print(f"Records deleted: {deleted}")
+            if record is None:
+                print("Student subject record not found.")
             else:
-                print("Deletion cancelled.")
+                display_records([record])
+                confirmation = input("Type yes to delete this record: ").strip().casefold()
 
-     elif choice == "9":
-        subject = read_non_blank("Which subject do you want to view? ")
-        matches = filter_by_subject(Students, subject)
-        ranked_records = sort_by_grade(matches)
-        display_records(ranked_records)
+                if confirmation == "yes":
+                    if delete_subject_record(Students, student_id, subject):
+                        print("Subject record deleted.")
+                    else:
+                        print("Could not delete the subject record.")
+                else:
+                    print("Deletion cancelled.")
 
-        averages = calculate_averages(matches)
-        if averages is None:
-            print("No results available to calculate averages.")
-        else:
-            print(f"Average grade: {averages['average_grade']:.2f}%")
-            print(f"Average attendance: {averages['average_attendance']:.2f}%")
-    elif choice == "10":
-        if save_records(Students, "students.json"):
-            print("Records saved.")
-        else:
-            print("Could not save records.")
+        elif choice == "8":
+            student_id = read_non_blank("Enter the student ID to delete: ")
+            matches = find_records(Students, student_id)
+
+            if not matches:
+                print("Student not found.")
+            else:
+                display_records(matches)
+                confirmation = input(
+                    f"All {len(matches)} subject records for {student_id} will be deleted. "
+                    "Type yes to confirm: "
+                ).strip().casefold()
+
+                if confirmation == "yes":
+                    deleted = delete_student(Students, student_id)
+                    print(f"Records deleted: {deleted}")
+                else:
+                    print("Deletion cancelled.")
+
+        elif choice == "9":
+            subject = read_non_blank("Which subject do you want to view? ")
+            matches = filter_by_subject(Students, subject)
+            ranked_records = sort_by_grade(matches)
+            display_records(ranked_records)
+
+            averages = calculate_averages(matches)
+            if averages is None:
+                print("No results available to calculate averages.")
+            else:
+                print(f"Average grade: {averages['average_grade']:.2f}%")
+                print(f"Average attendance: {averages['average_attendance']:.2f}%")
+
+        elif choice == "10":
+            if save_records(Students, "students.json"):
+                print("Records saved.")
+            else:
+                print("Could not save records.")
 
         elif choice == "11":
-        loaded_records = load_records("students.json")
+            loaded_records = load_records("students.json")
 
-        if loaded_records is None:
-            print("Could not load records.")
-        else:
-            confirmation = input(
-                f"Replace the current records with {len(loaded_records)} saved records? "
-                "Type yes to confirm: "
-            ).strip().casefold()
-
-            if confirmation == "yes":
-                Students = loaded_records
-                print(f"Records loaded: {len(Students)}")
+            if loaded_records is None:
+                print("Could not load records.")
             else:
-                print("Loading cancelled.")
+                confirmation = input(
+                    f"Replace the current records with {len(loaded_records)} saved records? "
+                    "Type yes to confirm: "
+                ).strip().casefold()
 
-     elif choice == "12":
-        subject = read_non_blank("Which subject do you want to plot? ")
-        plot_subject_results(Students, subject)
+                if confirmation == "yes":
+                    Students = loaded_records
+                    print(f"Records loaded: {len(Students)}")
+                else:
+                    print("Loading cancelled.")
 
-    elif choice == "13":
-        break
-    else:
-        print("Invalid choice. Please enter a number from 1 to 13.")
+        elif choice == "12":
+            subject = read_non_blank("Which subject do you want to plot? ")
+            plot_subject_results(Students, subject)
+
+        elif choice == "13":
+            break
+        else:
+            print("Invalid choice. Please enter a number from 1 to 13.")
+if __name__ == "__main__":
+    main()
