@@ -298,7 +298,8 @@ while True:
     print("9. View subject records by grade")
     print("10. Save records")
     print("11. Load records")
-    print("12. Exit")
+    print("12. Plot subject results")
+    print("13. Exit")
 
     
     choice = input("Choose an option: ").strip()
