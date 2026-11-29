@@ -188,6 +188,44 @@ def save_records(records, filename):
 
     return True
 
+def validate_records(records):
+    if not isinstance(records, list):
+        return False
+
+    required_keys = {"student_id", "name", "subject", "grade", "attendance"}
+    seen_pairs = set()
+    names_by_id = {}
+
+    for record in records:
+        if not isinstance(record, dict) or not required_keys.issubset(record):
+            return False
+
+        for key in ("student_id", "name", "subject"):
+            value = record[key]
+            if not isinstance(value, str) or not value.strip():
+                return False
+
+        for key in ("grade", "attendance"):
+            value = record[key]
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                return False
+            if not (0 <= value <= 100):
+                return False
+
+        student_id = record["student_id"]
+        name = record["name"]
+        pair = (student_id, record["subject"].casefold())
+
+        if pair in seen_pairs:
+            return False
+        if student_id in names_by_id and names_by_id[student_id] != name:
+            return False
+
+        seen_pairs.add(pair)
+        names_by_id[student_id] = name
+
+    return True
+    
 def load_records(filename):
     try:
         with open(filename, "r", encoding="utf-8") as file:
