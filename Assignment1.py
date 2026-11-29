@@ -233,7 +233,7 @@ def load_records(filename):
     except (OSError, json.JSONDecodeError, UnicodeDecodeError):
         return None
 
-    if not isinstance(loaded_records, list):
+    if not validate_records(loaded_records):
         return None
 
     return loaded_records
