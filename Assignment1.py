@@ -168,7 +168,15 @@ def sort_by_grade(records):
 def sort_by_grade(records):
     return sorted(records, key=lambda record: record["grade"], reverse=True)
 
+def prepare_graph_data(records):
+    ranked_records = sort_by_grade(records)
 
+    labels = [f"{record['name']} ({record['student_id']})" for record in ranked_records]
+    grades = [record["grade"] for record in ranked_records]
+    attendance = [record["attendance"] for record in ranked_records]
+
+    return labels, grades, attendance
+    
 def calculate_averages(records):
     if not records:
         return None
