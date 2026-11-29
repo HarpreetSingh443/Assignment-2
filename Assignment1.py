@@ -29,8 +29,11 @@ def display_records(records):
 
     print(f"\nTotal records: {len(records)}")
     for student in records:
+        status = get_support_status(student["grade"], student["attendance"])
         print(
-            f"{student['student_id']} | {student['name']} | {student['subject']} | "f"Mark: {student['grade']} | Attendance: {student['attendance']}%"
+            f"{student['student_id']} | {student['name']} | {student['subject']} | "
+            f"Mark: {student['grade']} | Attendance: {student['attendance']}%"
+            f" | Support: {status}"
         )
          
 def add_record(records):
