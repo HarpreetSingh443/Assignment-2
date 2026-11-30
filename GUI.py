@@ -44,8 +44,10 @@ class GradeOrganiserApp:
         add_button = tk.Button(form, text="Add record", command=self.add_record)
         add_button.grid(row=5, column=0, padx=4, pady=4)
 
-        clear_button = tk.Button(form, text="Clear fields", command=self.clear_fields)
-        clear_button.grid(row=5, column=1, padx=4, pady=4)
+        update_button = tk.Button(
+            form, text="Update selected record", command=self.update_selected_record
+        )
+        update_button.grid(row=6, column=0, padx=4, pady=4)
 
     def create_table(self):
         columns = ("student_id", "name", "subject", "grade", "attendance", "support")
