@@ -235,6 +235,13 @@ class GradeOrganiserApp:
         self.records.remove(record)
         self.refresh_table()
         self.clear_fields()   
+
+    def save_to_file(self):
+        if save_records(self.records, "students.json"):
+            messagebox.showinfo("Save records", "Records saved.")
+        else:
+            messagebox.showerror("Save records", "Could not save records.")
+            
     def clear_fields(self):
         self.id_entry.delete(0, tk.END)
         self.name_entry.delete(0, tk.END)
