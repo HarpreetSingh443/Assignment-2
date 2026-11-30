@@ -1,5 +1,4 @@
-import tkinter as tk
-from tkinter import ttk
+from tkinter import messagebox, ttk
 
 from Assignment1 import get_support_status
 
@@ -43,7 +42,6 @@ class GradeOrganiserApp:
     def create_table(self):
         columns = ("student_id", "name", "subject", "grade", "attendance", "support")
         self.table = ttk.Treeview(self.root, columns=columns, show="headings")
-
         for column, heading, width in (
             ("student_id", "Student ID", 100),
             ("name", "Name", 160),
@@ -67,6 +65,28 @@ class GradeOrganiserApp:
                 record["student_id"], record["name"], record["subject"],
                 record["grade"], record["attendance"], status,
             ))
+
+    def add_record(self):
+        student_id = self.id_entry.get().strip()
+        name = self.name_entry.get().strip()
+        subject = self.subject_entry.get().strip()
+        grade_text = self.grade_entry.get().strip()
+        attendance_text = self.attendance_entry.get().strip()
+
+        if not student_id or not name or not subject:
+            messagebox.showerror("Missing details", "Enter a student ID, name and subject.")
+            return
+
+        try:
+            grade = float(grade_text)
+            attendance = float(attendance_text)
+        except ValueError:
+            messagebox.showerror("Invalid percentage", "Mark and attendance must be numbers")
+            return
+
+        if not (0 <= grade <= 100 and 0 <= attendance <= 100):
+            messagebox.showerror("Invalid percentage", "Mark and attendance must both be between 0 and 100.")
+            return
 
     def clear_fields(self):
         self.id_entry.delete(0, tk.END)
