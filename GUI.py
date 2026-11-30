@@ -49,7 +49,9 @@ class GradeOrganiserApp:
 
     def create_table(self):
         columns = ("student_id", "name", "subject", "grade", "attendance", "support")
-        self.table = ttk.Treeview(self.root, columns=columns, show="headings")
+        self.table = ttk.Treeview(
+            self.root, columns=columns, show="headings", selectmode="browse"
+        )
         for column, heading, width in (
             ("student_id", "Student ID", 100),
             ("name", "Name", 160),
