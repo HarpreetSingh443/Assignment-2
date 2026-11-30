@@ -158,6 +158,7 @@ class GradeOrganiserApp:
         self.subject_entry.delete(0, tk.END)
         self.grade_entry.delete(0, tk.END)
         self.attendance_entry.delete(0, tk.END)
+        self.selected_record_key = None
 
 
 if __name__ == "__main__":
