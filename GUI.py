@@ -9,6 +9,7 @@ class GradeOrganiserApp:
     def __init__(self, root):
         self.root = root
         self.records = []
+        self.selected_record_key = None
         self.root.title("Class Grade Organiser")
         self.root.geometry("1100x700")
         self.create_widgets()
