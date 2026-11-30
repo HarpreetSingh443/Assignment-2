@@ -66,6 +66,19 @@ class GradeOrganiserApp:
         self.table.pack(fill="both", expand=True, padx=10, pady=10)
         self.table.bind("<<TreeviewSelect>>", self.on_record_selected)
         
+    def on_record_selected(self, event):
+        selected = self.table.selection()
+        if not selected:
+            return
+
+        values = self.table.item(selected[0], "values")
+        self.clear_fields()
+
+        self.id_entry.insert(0, values[0])
+        self.name_entry.insert(0, values[1])
+        self.subject_entry.insert(0, values[2])
+        self.grade_entry.insert(0, values[3])
+        self.attendance_entry.insert(0, values[4])    
     def refresh_table(self):
         for row_id in self.table.get_children():
             self.table.delete(row_id)
