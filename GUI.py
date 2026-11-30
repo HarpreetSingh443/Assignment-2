@@ -74,6 +74,7 @@ class GradeOrganiserApp:
 
         values = self.table.item(selected[0], "values")
         self.clear_fields()
+        self.selected_record_key = (values[0], values[2])
 
         self.id_entry.insert(0, values[0])
         self.name_entry.insert(0, values[1])
