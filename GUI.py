@@ -33,6 +33,16 @@ class GradeOrganiserApp:
         self.attendance_entry = tk.Entry(form)
         self.attendance_entry.grid(row=4, column=1, padx=4, pady=4)
 
+        clear_button = tk.Button(form, text="Clear fields", command=self.clear_fields)
+        clear_button.grid(row=5, column=1, padx=4, pady=4)
+
+    def clear_fields(self):
+        self.id_entry.delete(0, tk.END)
+        self.name_entry.delete(0, tk.END)
+        self.subject_entry.delete(0, tk.END)
+        self.grade_entry.delete(0, tk.END)
+        self.attendance_entry.delete(0, tk.END)
+
 
 if __name__ == "__main__":
     root = tk.Tk()
