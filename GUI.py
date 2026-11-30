@@ -1,3 +1,5 @@
+
+import tkinter as tk
 from tkinter import messagebox, ttk
 
 from Assignment1 import get_support_status
