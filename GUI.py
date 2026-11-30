@@ -1,4 +1,5 @@
 import tkinter as tk
+from tkinter import ttk
 
 
 class GradeOrganiserApp:
@@ -8,6 +9,7 @@ class GradeOrganiserApp:
         self.root.title("Class Grade Organiser")
         self.root.geometry("1100x700")
         self.create_widgets()
+        self.create_table()
 
     def create_widgets(self):
         form = tk.Frame(self.root)
@@ -35,6 +37,23 @@ class GradeOrganiserApp:
 
         clear_button = tk.Button(form, text="Clear fields", command=self.clear_fields)
         clear_button.grid(row=5, column=1, padx=4, pady=4)
+
+    def create_table(self):
+        columns = ("student_id", "name", "subject", "grade", "attendance", "support")
+        self.table = ttk.Treeview(self.root, columns=columns, show="headings")
+
+        for column, heading, width in (
+            ("student_id", "Student ID", 100),
+            ("name", "Name", 160),
+            ("subject", "Subject", 170),
+            ("grade", "Mark (%)", 90),
+            ("attendance", "Attendance (%)", 120),
+            ("support", "Support status", 320),
+        ):
+            self.table.heading(column, text=heading)
+            self.table.column(column, width=width)
+
+        self.table.pack(fill="both", expand=True, padx=10, pady=10)
 
     def clear_fields(self):
         self.id_entry.delete(0, tk.END)
