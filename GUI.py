@@ -64,7 +64,8 @@ class GradeOrganiserApp:
             self.table.column(column, width=width)
 
         self.table.pack(fill="both", expand=True, padx=10, pady=10)
-
+        self.table.bind("<<TreeviewSelect>>", self.on_record_selected)
+        
     def refresh_table(self):
         for row_id in self.table.get_children():
             self.table.delete(row_id)
