@@ -95,6 +95,45 @@ class GradeOrganiserApp:
         if not (0 <= grade <= 100 and 0 <= attendance <= 100):
             messagebox.showerror("Invalid percentage", "Mark and attendance must both be between 0 and 100.")
             return
+        for record in self.records:
+            if (
+                record["student_id"] == student_id
+                and record["subject"].casefold() == subject.casefold()
+            ):
+                messagebox.showerror(
+                    "Duplicate record",
+                    f"{student_id} already has a record for {subject}."
+                )
+                return
+
+        for record in self.records:
+            if record["student_id"] == student_id:
+                stored_name = record["name"]
+                if name != stored_name:
+                    messagebox.showinfo(
+                        "Existing student",
+                        f"{student_id} is registered as {stored_name}. "
+                        "The existing name will be used."
+                    )
+                name = stored_name
+                break
+
+        student = {
+            "student_id": student_id,
+            "name": name,
+            "subject": subject,
+            "grade": grade,
+            "attendance": attendance,
+        }
+        self.records.append(student)
+        self.refresh_table()
+        self.clear_fields()
+
+    
+
+    
+
+    
 
     def clear_fields(self):
         self.id_entry.delete(0, tk.END)
