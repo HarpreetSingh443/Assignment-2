@@ -54,6 +54,10 @@ class GradeOrganiserApp:
 
         save_button = tk.Button(form, text="Save records", command=self.save_to_file)
         save_button.grid(row=7, column=0, padx=4, pady=4)
+
+        load_button = tk.Button(form, text="Load records", command=self.load_from_file)
+        load_button.grid(row=7, column=1, padx=4, pady=4)
+        
     def create_table(self):
         columns = ("student_id", "name", "subject", "grade", "attendance", "support")
         self.table = ttk.Treeview(
