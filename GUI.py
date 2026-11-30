@@ -2,8 +2,7 @@
 import tkinter as tk
 from tkinter import messagebox, ttk
 
-from Assignment1 import get_support_status
-
+from Assignment1 import find_subject_record, get_support_status
 
 class GradeOrganiserApp:
     def __init__(self, root):
@@ -80,7 +79,8 @@ class GradeOrganiserApp:
         self.name_entry.insert(0, values[1])
         self.subject_entry.insert(0, values[2])
         self.grade_entry.insert(0, values[3])
-        self.attendance_entry.insert(0, values[4])    
+        self.attendance_entry.insert(0, values[4])
+           
     def refresh_table(self):
         for row_id in self.table.get_children():
             self.table.delete(row_id)
@@ -113,6 +113,7 @@ class GradeOrganiserApp:
         if not (0 <= grade <= 100 and 0 <= attendance <= 100):
             messagebox.showerror("Invalid percentage", "Mark and attendance must both be between 0 and 100.")
             return
+
         for record in self.records:
             if (
                 record["student_id"] == student_id
@@ -147,12 +148,49 @@ class GradeOrganiserApp:
         self.refresh_table()
         self.clear_fields()
 
-    
+    def update_selected_record(self):
+        if self.selected_record_key is None:
+            messagebox.showerror("No selection", "Select a record to update")
+            return
 
-    
+        original_id, original_subject = self.selected_record_key
+        record = find_subject_record(self.records, original_id, original_subject)
 
-    
+        if record is None:
+            messagebox.showerror("Record not found", "The selected record could not be found.")
+            return
 
+        student_id = self.id_entry.get().strip()
+        name = self.name_entry.get().strip()
+        subject = self.subject_entry.get().strip()
+        grade_text = self.grade_entry.get().strip()
+        attendance_text = self.attendance_entry.get().strip()
+
+        if student_id != original_id:
+            messagebox.showerror(
+                "Invalid student ID",
+                "Student ID cannot be changed when updating a record"
+            )
+            return
+
+        if not name or not subject:
+            messagebox.showerror("Missing details", "Enter a student name and subject.")
+            return
+
+        try:
+            grade = float(grade_text)
+            attendance = float(attendance_text)
+        except ValueError:
+            messagebox.showerror("Invalid percentage", "Mark and attendance must be numbers")
+            return
+
+        if not (0 <= grade <= 100 and 0 <= attendance <= 100):
+            messagebox.showerror(
+                "Invalid percentage",
+                "Mark and attendance must both be between 0 and 100."
+            )
+            return
+    
     def clear_fields(self):
         self.id_entry.delete(0, tk.END)
         self.name_entry.delete(0, tk.END)
