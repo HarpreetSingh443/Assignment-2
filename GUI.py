@@ -243,7 +243,25 @@ class GradeOrganiserApp:
             messagebox.showinfo("Save records", "Records saved.")
         else:
             messagebox.showerror("Save records", "Could not save records.")
-            
+    def load_from_file(self):
+        loaded_records = load_records("students.json")
+
+        if loaded_records is None:
+            messagebox.showerror("Load records", "Could not load records from students.json.")
+            return
+
+        confirmed = messagebox.askyesno(
+            "Load records",
+            f"Replace your {len(self.records)} current records with "
+            f"{len(loaded_records)} saved records?"
+        )
+        if not confirmed:
+            return
+
+        self.records = loaded_records
+        self.refresh_table()
+        self.clear_fields()
+        
     def clear_fields(self):
         self.id_entry.delete(0, tk.END)
         self.name_entry.delete(0, tk.END)
