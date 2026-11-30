@@ -1,6 +1,8 @@
 import tkinter as tk
 from tkinter import ttk
 
+from Assignment1 import get_support_status
+
 
 class GradeOrganiserApp:
     def __init__(self, root):
@@ -54,6 +56,17 @@ class GradeOrganiserApp:
             self.table.column(column, width=width)
 
         self.table.pack(fill="both", expand=True, padx=10, pady=10)
+
+    def refresh_table(self):
+        for row_id in self.table.get_children():
+            self.table.delete(row_id)
+
+        for record in self.records:
+            status = get_support_status(record["grade"], record["attendance"])
+            self.table.insert("", "end", values=(
+                record["student_id"], record["name"], record["subject"],
+                record["grade"], record["attendance"], status,
+            ))
 
     def clear_fields(self):
         self.id_entry.delete(0, tk.END)
