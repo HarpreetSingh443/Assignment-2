@@ -190,7 +190,25 @@ class GradeOrganiserApp:
                 "Mark and attendance must both be between 0 and 100."
             )
             return
-    
+        existing = find_subject_record(self.records, original_id, subject)
+        if existing is not None and existing is not record:
+            messagebox.showerror(
+                "Duplicate subject",
+                f"{original_id} already has a record for {subject}."
+            )
+            return
+
+        record["subject"] = subject
+        record["grade"] = grade
+        record["attendance"] = attendance
+
+        for student_record in self.records:
+            if student_record["student_id"] == original_id:
+                student_record["name"] = name
+
+        self.refresh_table()
+        self.clear_fields()
+        
     def clear_fields(self):
         self.id_entry.delete(0, tk.END)
         self.name_entry.delete(0, tk.END)
