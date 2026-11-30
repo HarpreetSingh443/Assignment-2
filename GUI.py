@@ -210,7 +210,28 @@ class GradeOrganiserApp:
 
         self.refresh_table()
         self.clear_fields()
-        
+     def delete_selected_record(self):
+        if self.selected_record_key is None:
+            messagebox.showerror("No selection", "Select a record to delete")
+            return
+
+        original_id, original_subject = self.selected_record_key
+        record = find_subject_record(self.records, original_id, original_subject)
+
+        if record is None:
+            messagebox.showerror("Record not found", "The selected record could not be found.")
+            return
+
+        confirmed = messagebox.askyesno(
+            "Delete subject record",
+            f"Delete the {record['subject']} record for {record['name']} ({original_id})?"
+        )
+        if not confirmed:
+            return
+
+        self.records.remove(record)
+        self.refresh_table()
+        self.clear_fields()   
     def clear_fields(self):
         self.id_entry.delete(0, tk.END)
         self.name_entry.delete(0, tk.END)
