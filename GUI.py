@@ -48,6 +48,10 @@ class GradeOrganiserApp:
             form, text="Update selected record", command=self.update_selected_record
         )
         update_button.grid(row=6, column=0, padx=4, pady=4)
+        delete_button = tk.Button(
+            form, text="Delete selected subject record", command=self.delete_selected_record
+        )
+        delete_button.grid(row=6, column=1, padx=4, pady=4)
 
     def create_table(self):
         columns = ("student_id", "name", "subject", "grade", "attendance", "support")
