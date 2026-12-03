@@ -1,7 +1,8 @@
-
+# GenAI acknowledgement: I used OpenAI ChatGPT for explanations of GUI concepts, helping with GUI errors and review work while developing
+# Import the window controls, results table and dialogs used by the interface.
 import tkinter as tk
 from tkinter import messagebox, ttk
-
+# Reuse the text version's lookup, reporting and storage functions so both interfaces apply the same rules.
 from Assignment1 import (
     calculate_averages,
     delete_student,
@@ -15,7 +16,7 @@ from Assignment1 import (
     sort_by_grade,
 )
 
-
+# Keep the window, records and current selection together in one application instance.
 class GradeOrganiserApp:
     def __init__(self, root):
         self.root = root
@@ -29,7 +30,8 @@ class GradeOrganiserApp:
         self.create_search_area()
         self.create_table()
         self.refresh_table()
-
+        
+# Build the five editable fields and connect each record button to its action.
     def create_widgets(self):
         form = tk.Frame(self.root)
         form.pack(padx=10, pady=10)
@@ -128,7 +130,8 @@ class GradeOrganiserApp:
 
         self.view_status = ttk.Label(self.root)
         self.view_status.pack(anchor="w", padx=10)
-
+        
+# Create a six-column results table and allow one record to be selected at a time.
     def create_table(self):
         columns = ("student_id", "name", "subject", "grade", "attendance", "support")
         self.table = ttk.Treeview(
@@ -371,7 +374,7 @@ class GradeOrganiserApp:
                 student_record["name"] = name
 
         self.refresh_table()
-
+# Ask for confirmation before removing the selected student's single subject record.
     def delete_selected_record(self):
         if self.selected_record_key is None:
             messagebox.showerror("No selection", "Select a record to delete.")
@@ -415,7 +418,7 @@ class GradeOrganiserApp:
 
         delete_student(self.records, student_id)
         self.refresh_table()
-
+# Save the records currently in memory and display the outcome in a dialog.
     def save_to_file(self):
         if save_records(self.records, "students.json"):
             messagebox.showinfo("Save records", "Records saved.")
