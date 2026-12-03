@@ -33,3 +33,5 @@ Saving and loading
 Choose Save records before closing the application. Edits take effect in memory immediately and reach the file when you save. Both versions look for students.json in the terminal’s current working directory. Launch them from the same folder to share saved data.
 
 Choose Load records to restore a saved dataset. The application validates the file and asks for confirmation before replacing the current records. If loading fails, the records already open remain available.
+
+I Acknowledge the use of OpenAI to outline errors within the python file. 
