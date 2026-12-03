@@ -1,13 +1,17 @@
+# GenAI acknowledgement: I used OpenAI ChatGPT for explanations of Python concepts, helping with python errors and review work while developing
 
+# Class Grade Organiser: command-line interface and functions shared with the Tkinter GUI.
+# Remove surrounding spaces and repeat the question until the user enters a value.
 def read_non_blank(question):
     while True:
         answer = input(question).strip()
         if answer:
             return answer
         print("Please enter a value.")
-
+# Use JSON to save and restore records and Matplotlib to plot subject results.
 import json
 import matplotlib.pyplot as plt
+# Keep asking until the user enters a number between 0 and 100 inclusive.
 def read_percentage(question):
     while True:
         try:
@@ -20,8 +24,7 @@ def read_percentage(question):
             return value
 
         print("The percentage must be between 0 and 100.")
-
-
+# Display each subject record with its mark, attendance and current support status.
 def display_records(records):
     if not records:
         print("No student records to display.")
@@ -35,7 +38,7 @@ def display_records(records):
             f"Mark: {student['grade']} | Attendance: {student['attendance']}%"
             f" | Support: {status}"
         )
-         
+# Collect and validate one student–subject record before adding it to the list.    
 def add_record(records):
     
     Student_id = read_non_blank("What is the student's ID number? ")
@@ -55,7 +58,7 @@ def add_record(records):
         subject = read_non_blank("Which subject is this mark for? ")
 
         duplicate_found = False
-        for record in Students:
+        for record in records:
             if (
                 record["student_id"] == Student_id
                 and record["subject"].casefold() == subject.casefold()
@@ -83,6 +86,7 @@ def add_record(records):
     records.append(student)  # Store the validated record.
     print(student)
     
+# Return every subject record linked to the requested student ID. 
 def find_records(records, student_id):
     matches = []
 
@@ -101,7 +105,7 @@ def find_subject_record(records, student_id, subject):
             return record
 
     return None
-
+# Check both percentages before changing either value in the selected record.
 def update_results(records, student_id, subject, new_grade, new_attendance):
     if not (0 <= new_grade <= 100 and 0 <= new_attendance <= 100):
         return False
@@ -113,7 +117,7 @@ def update_results(records, student_id, subject, new_grade, new_attendance):
     record["grade"] = new_grade
     record["attendance"] = new_attendance
     return True
-    
+
 def rename_student(records, student_id, new_name):
     matches = find_records(records, student_id)
 
@@ -121,7 +125,7 @@ def rename_student(records, student_id, new_name):
         record["name"] = new_name
 
     return len(matches)
-    
+
 def rename_subject(records, student_id, old_subject, new_subject):
     new_subject = new_subject.strip()
     if not new_subject:
@@ -137,7 +141,7 @@ def rename_subject(records, student_id, old_subject, new_subject):
 
     record["subject"] = new_subject
     return True
-
+# Remove all subject records for the chosen ID and return the number removed.
 def delete_subject_record(records, student_id, subject):
     record = find_subject_record(records, student_id, subject)
     if record is None:
@@ -214,7 +218,7 @@ def calculate_averages(records):
         "average_grade": total_grade / count,
         "average_attendance": total_attendance / count,
     }
-
+# Write the current records to a UTF-8 JSON file and report whether saving succeeded. 	
 def save_records(records, filename):
     try:
         with open(filename, "w", encoding="utf-8") as file:
@@ -223,7 +227,7 @@ def save_records(records, filename):
         return False
 
     return True
-
+# Check the complete dataset for valid fields, percentages, unique subjects and consistent names.
 def validate_records(records):
     if not isinstance(records, list):
         return False
@@ -261,7 +265,7 @@ def validate_records(records):
         names_by_id[student_id] = name
 
     return True
-    
+
 def load_records(filename):
     try:
         with open(filename, "r", encoding="utf-8") as file:
@@ -283,7 +287,9 @@ def get_support_status(grade, attendance):
         return "Attendance support needed"
     else:
         return "No support flag"
-        
+
+# i aknowledge the use of GenAI in the development of this code. I used OpenAI ChatGPT for fixing errors in outputing the commandline.
+# Create the session's record list and run the menu until the user chooses Exit.
 def main():
     Students = []
 
